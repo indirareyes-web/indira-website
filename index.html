@@ -70,6 +70,8 @@
     </nav>
 
     <div class="wrap">
+      <!-- Most content (work, experience, impact, education, tools, tarot) lives in js/data.js. -->
+      <!-- ✏️ EDIT: name, job title and intro text are right here in this file. -->
       <header id="about">
         <h1>Indira Reyes Oviedo</h1>
         <p class="role">Technical Product &amp; Program Leader · London</p>
@@ -95,28 +97,7 @@
 
       <section class="reveal">
         <p class="label">My impact</p>
-        <div class="impact">
-          <div class="icard">
-            <span class="num">25%<em>faster</em></span>
-            <p>From request to release, across 13 teams.</p>
-            <span class="tag">J.P. Morgan Chase</span>
-          </div>
-          <div class="icard">
-            <span class="num">95%<em>fewer incidents</em></span>
-            <p>After moving a medical learning platform to AWS.</p>
-            <span class="tag">RCoA</span>
-          </div>
-          <div class="icard">
-            <span class="num">£20M+<em>managed</em></span>
-            <p>In cloud and API programmes for Nestlé, M&amp;S and others.</p>
-            <span class="tag">Publicis Sapient</span>
-          </div>
-          <div class="icard">
-            <span class="num">150<em>accounts kept</em></span>
-            <p>From institutions like universities, through a delayed launch.</p>
-            <span class="tag">Elsevier</span>
-          </div>
-        </div>
+        <div class="impact" id="impact"></div>
       </section>
 
       <section id="work" class="reveal">
@@ -147,49 +128,17 @@
 
       <section class="reveal" id="edu">
         <p class="label">Education &amp; certifications</p>
-        <div class="isu">
-          <div class="ir">
-            <span class="lg fill" aria-hidden="true"
-              ><img src="assets/logos/portsmouth.webp" alt=""
-            /></span>
-            <div><b>MSc Project Management</b><span>University of Portsmouth · 2017</span></div>
-          </div>
-          <div class="ir">
-            <span class="lg" aria-hidden="true">B</span>
-            <div><b>BSc Organisational Psychology</b><span>2015</span></div>
-          </div>
-          <div class="ir">
-            <span class="lg" aria-hidden="true"
-              ><img src="assets/logos/scrum-alliance.webp" alt=""
-            /></span>
-            <div><b>Certified Scrum Product Owner</b><span>Scrum Alliance</span></div>
-          </div>
-          <div class="ir">
-            <span class="lg" aria-hidden="true"
-              ><img src="assets/logos/scrum-alliance.webp" alt=""
-            /></span>
-            <div><b>Certified Scrum Master</b><span>Scrum Alliance</span></div>
-          </div>
-          <div class="ir">
-            <span class="lg" aria-hidden="true"
-              ><img src="assets/logos/scaled-agile.webp" alt=""
-            /></span>
-            <div><b>SAFe 5.0 Agilist</b><span>Scaled Agile</span></div>
-          </div>
-          <div class="ir">
-            <span class="lg" aria-hidden="true">AI</span>
-            <div><b>AI Governance Professional</b><span>In progress</span></div>
-          </div>
-        </div>
+        <div class="isu" id="education"></div>
       </section>
 
       <section class="reveal" id="toolkit">
         <p class="label">Toolkit</p>
         <div class="tchips" id="tools"></div>
         <p class="tsub">Know-how</p>
-        <p class="tkn">AWS, APIs, Tokenisation, Responsible AI, GDPR, FCA / Consumer Duty</p>
+        <p class="tkn" id="knowhow"></p>
       </section>
 
+      <!-- ✏️ EDIT: contact text, LinkedIn link and email address are right here. -->
       <section id="contact" class="contact reveal">
         <p class="label">Contact</p>
         <p>

@@ -98,8 +98,76 @@ const TOOLS = [
   },
 ];
 
+/* "My impact": the four number cards near the top. */
+const IMPACT = [
+  {
+    number: "25%",
+    word: "faster",
+    text: "From request to release, across 13 teams.",
+    company: "J.P. Morgan Chase",
+  },
+  {
+    number: "95%",
+    word: "fewer incidents",
+    text: "After moving a medical learning platform to AWS.",
+    company: "RCoA",
+  },
+  {
+    number: "£20M+",
+    word: "managed",
+    text: "In cloud and API programmes for Nestlé, M&S and others.",
+    company: "Publicis Sapient",
+  },
+  {
+    number: "150",
+    word: "accounts kept",
+    text: "From institutions like universities, through a delayed launch.",
+    company: "Elsevier",
+  },
+];
+
+/* Education & certifications. logo is optional: without one, the tile shows the
+   letters you put in "letters". fill: true makes the logo fill its square. */
+const EDUCATION = [
+  {
+    title: "MSc Project Management",
+    detail: "University of Portsmouth · 2017",
+    logo: "assets/logos/portsmouth.webp",
+    fill: true,
+  },
+  {
+    title: "BSc Organisational Psychology",
+    detail: "2015",
+    letters: "B",
+  },
+  {
+    title: "Certified Scrum Product Owner",
+    detail: "Scrum Alliance",
+    logo: "assets/logos/scrum-alliance.webp",
+  },
+  {
+    title: "Certified Scrum Master",
+    detail: "Scrum Alliance",
+    logo: "assets/logos/scrum-alliance.webp",
+  },
+  {
+    title: "SAFe 5.0 Agilist",
+    detail: "Scaled Agile",
+    logo: "assets/logos/scaled-agile.webp",
+  },
+  {
+    title: "AI Governance Professional",
+    detail: "In progress",
+    letters: "AI",
+  },
+];
+
+/* The "Know-how" line under the Toolkit chips. */
+const KNOW_HOW = ["AWS", "APIs", "Tokenisation", "Responsible AI", "GDPR", "FCA / Consumer Duty"];
+
 /* Selected work: one stamp card per project, newest first.
-   stamp = image name in assets/thumbs (without .webp).
+   stamp = the image in assets/thumbs: just the name for .webp files ("amex"),
+   or the full file name for other formats ("my-project.png").
    summary shows on the card; situation, actions and results show in the drawer. */
 const WORK = [
   {

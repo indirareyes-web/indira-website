@@ -2,6 +2,19 @@
    footer clock, menu, How I work comments, scroll reveals. Content lives in data.js. */
 
 {
+  const stampFile = (w) => (w.stamp.includes(".") ? w.stamp : w.stamp + ".webp");
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  /* Impact, Education and Know-how (content in data.js) */
+  document.getElementById("impact").innerHTML = IMPACT.map(
+    (c) =>
+      `<div class="icard"><span class="num">${esc(c.number)}<em>${esc(c.word)}</em></span><p>${esc(c.text)}</p><span class="tag">${esc(c.company)}</span></div>`,
+  ).join("");
+  document.getElementById("education").innerHTML = EDUCATION.map(
+    (e) =>
+      `<div class="ir"><span class="lg${e.logo && e.fill ? " fill" : ""}" aria-hidden="true">${e.logo ? `<img src="${e.logo}" alt="">` : esc(e.letters || e.title[0])}</span><div><b>${esc(e.title)}</b><span>${esc(e.detail)}</span></div></div>`,
+  ).join("");
+  document.getElementById("knowhow").textContent = KNOW_HOW.join(", ");
   {
     const box = document.getElementById("logos");
     const item = (t) =>
@@ -19,7 +32,7 @@
   const grid = document.getElementById("work-grid");
   grid.innerHTML = WORK.map(
     (w, i) =>
-      `<button class="card" type="button" data-i="${i}" aria-haspopup="dialog"><span class="stw"><img class="thumb" src="assets/thumbs/${w.stamp}.webp" alt="${w.company} stamp: ${w.title}" loading="lazy"><svg class=\"cancel\" viewBox=\"0 0 145 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M8 64 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0\"/><path d=\"M8 72 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0\"/><path d=\"M8 80 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0\"/><path d=\"M8 88 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0\"/><circle cx=\"122\" cy=\"76\" r=\"15\"/><text x=\"122\" y=\"79\" text-anchor=\"middle\">LDN</text></svg></span><span class="cbody"><span class="ctitle">${w.title}</span><span class="cdesc">${w.summary}</span><span class="cco">Read the full case <span aria-hidden="true">→</span></span></span></button>`,
+      `<button class="card" type="button" data-i="${i}" aria-haspopup="dialog"><span class="stw"><img class="thumb" src="assets/thumbs/${stampFile(w)}" alt="${w.company} stamp: ${w.title}" loading="lazy"><svg class=\"cancel\" viewBox=\"0 0 145 100\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M8 64 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0\"/><path d=\"M8 72 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0\"/><path d=\"M8 80 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0\"/><path d=\"M8 88 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0\"/><circle cx=\"122\" cy=\"76\" r=\"15\"/><text x=\"122\" y=\"79\" text-anchor=\"middle\">LDN</text></svg></span><span class="cbody"><span class="ctitle">${w.title}</span><span class="cdesc">${w.summary}</span><span class="cco">Read the full case <span aria-hidden="true">→</span></span></span></button>`,
   ).join("");
   {
     const pv = document.getElementById("wprev"),
@@ -70,7 +83,7 @@
   const openStory = (i) => {
     const w = WORK[i];
     curSW = SW[w.stamp] || 0.95;
-    document.getElementById("dimg").src = `assets/thumbs/${w.stamp}.webp`;
+    document.getElementById("dimg").src = `assets/thumbs/${stampFile(w)}`;
     document.getElementById("dmeta").textContent = `${w.company} · ${w.years}`;
     document.getElementById("dtitle").textContent = w.title;
     document.getElementById("dbody").innerHTML =
