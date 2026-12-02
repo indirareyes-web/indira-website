@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The tarot deck · Indira Reyes Oviedo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Geist:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      /* Reference page for the cosmic check-in deck. Not linked from the site. */
+      .deck {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 56px 22px 100px;
+      }
+      .deck h1 {
+        font: 600 28px/1.1 Outfit, sans-serif;
+        margin: 0 0 6px;
+      }
+      .deck .intro {
+        color: var(--mute);
+        margin: 0 0 32px;
+        max-width: 560px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 28px 18px;
+      }
+      .it {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .card {
+        width: 132px;
+        height: 212px;
+        background: #fffdf8;
+        border: 1px solid #e4dccb;
+        border-radius: 8px;
+        box-shadow: 0 10px 24px -14px rgba(20, 20, 40, 0.35);
+        padding: 7px;
+      }
+      .card .tplate {
+        color: #15151c;
+      }
+      .it small {
+        color: var(--mute);
+        font-size: 11.5px;
+      }
+      .it p {
+        margin: 0;
+        font-size: 12.5px;
+        line-height: 1.45;
+        max-width: 150px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck">
+      <h1>The tarot deck</h1>
+      <p class="intro">
+        All cards in the cosmic check-in, plus the card back. Each one is based on a classic tarot
+        card. Edit names and readings in <code>js/data.js</code>; this page updates by itself.
+      </p>
+      <div class="grid" id="grid"></div>
+    </main>
+    <script src="js/data.js"></script>
+    <script src="js/tarot.js"></script>
+    <script>
+      const ORIGINAL = {
+        0: "The Fool", I: "The Magician", II: "The High Priestess", III: "The Empress",
+        IV: "The Emperor", V: "The Hierophant", VI: "The Lovers", VII: "The Chariot",
+        VIII: "Strength", IX: "The Hermit", X: "Wheel of Fortune", XI: "Justice",
+        XII: "The Hanged Man", XIII: "Death", XIV: "Temperance", XV: "The Devil",
+        XVI: "The Tower", XVII: "The Star", XVIII: "The Moon", XIX: "The Sun",
+        XX: "Judgement", XXI: "The World",
+      };
+      document.getElementById("grid").innerHTML =
+        `<div class="it"><div class="card">${tarotBack()}</div><small>Card back</small></div>` +
+        TAROT_DECK.map(
+          (c) =>
+            `<div class="it"><div class="card">${tarotFront(c)}</div><small>${c.number} · based on ${ORIGINAL[c.number] || "—"}</small><p>${c.reading}</p></div>`,
+        ).join("");
+    </script>
+  </body>
+</html>

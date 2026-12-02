@@ -4,6 +4,7 @@ Personal website. Plain HTML, CSS and JavaScript: no build step, so it can be ho
 
 ```
 index.html          page structure
+deck.html           reference page showing every tarot card (not linked from the site)
 css/styles.css      all styles
 js/data.js          site content: companies, tools, Selected work, Experience, How I work, tarot deck
 js/main.js          page behaviour: logos, carousel and drawer, menu, clock, comments

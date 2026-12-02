@@ -19,7 +19,8 @@ const tarotBack = () =>
 const tarotFront = (c) =>
   `<div class="tfr"><div class="tfr2"><span class="tnum">${c.number}</span><div class="tart">${tarotPx(c.icon, 58)}</div><div class="tplate">${c.name}</div></div></div>`;
 
-{
+/* The moon button and overlay only exist on the main page; deck.html just borrows the card drawing above. */
+if (document.getElementById("moonb")) {
   const SYN = 29.530588853,
     REF = Date.UTC(2000, 0, 6, 18, 14) / 864e5,
     age = (((Date.now() / 864e5 - REF) % SYN) + SYN) % SYN;
