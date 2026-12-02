@@ -13,6 +13,10 @@
     <link rel="stylesheet" href="css/styles.css" />
     <script>
       document.documentElement.classList.add("js");
+      try {
+        const t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
     </script>
   </head>
   <body>
@@ -166,7 +170,31 @@
             >
           </button></span
         >
-        <span>Planned, sequenced and shipped on time. Mostly.</span>
+        <span class="fr"
+          ><span>Planned, sequenced and shipped on time. Mostly.</span
+          ><button
+            class="theme"
+            id="themeBtn"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Dark mode"
+          >
+            <span class="knob" aria-hidden="true"
+              ><svg class="i-sun" width="12" height="12" viewBox="0 0 12 12">
+                <circle cx="6" cy="6" r="2.4" fill="currentColor" />
+                <g stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+                  <path
+                    d="M6 .8v1.3M6 9.9v1.3M.8 6h1.3M9.9 6h1.3M2.3 2.3l.9.9M8.8 8.8l.9.9M2.3 9.7l.9-.9M8.8 3.2l.9-.9"
+                  />
+                </g></svg
+              ><svg class="i-moon" width="12" height="12" viewBox="0 0 12 12">
+                <path
+                  d="M9.8 7.6A4.3 4.3 0 0 1 4.4 2.2a4.3 4.3 0 1 0 5.4 5.4z"
+                  fill="currentColor"
+                /></svg
+            ></span></button
+        ></span>
       </footer>
     </div>
 

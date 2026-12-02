@@ -348,4 +348,24 @@
     addEventListener("resize", eq);
     if (document.fonts) document.fonts.ready.then(eq);
   }
+
+  /* Light / dark switch: follows the device setting until the visitor picks one. */
+  {
+    const btn = document.getElementById("themeBtn");
+    const root = document.documentElement;
+    const dark = () =>
+      (root.dataset.theme ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+    const sync = () => btn.setAttribute("aria-checked", dark());
+    sync();
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sync);
+    btn.addEventListener("click", () => {
+      const next = dark() ? "light" : "dark";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+      sync();
+    });
+  }
 }
