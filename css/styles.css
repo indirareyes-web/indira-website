@@ -2235,3 +2235,11 @@ body {
       light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.06)),
     0 10px 26px -12px rgba(20, 20, 40, 0.3);
 }
+
+/* The footer switch sets data-mode; it wins over any theme the host page sets. */
+:root[data-mode="light"] {
+  color-scheme: light !important;
+}
+:root[data-mode="dark"] {
+  color-scheme: dark !important;
+}

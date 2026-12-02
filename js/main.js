@@ -349,23 +349,28 @@
     if (document.fonts) document.fonts.ready.then(eq);
   }
 
-  /* Light / dark switch: follows the device setting until the visitor picks one. */
+  /* Light / dark switch: follows the device (or host) setting until the visitor picks one. */
   {
     const btn = document.getElementById("themeBtn");
     const root = document.documentElement;
-    const dark = () =>
-      (root.dataset.theme ||
-        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+    const dark = () => {
+      if (root.dataset.mode) return root.dataset.mode === "dark";
+      const cs = getComputedStyle(root).colorScheme;
+      if (cs === "dark" || cs === "light") return cs === "dark";
+      return matchMedia("(prefers-color-scheme: dark)").matches;
+    };
     const sync = () => btn.setAttribute("aria-checked", dark());
     sync();
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sync);
+    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     btn.addEventListener("click", () => {
       const next = dark() ? "light" : "dark";
-      root.dataset.theme = next;
+      root.dataset.mode = next;
       try {
         localStorage.setItem("theme", next);
       } catch (e) {}
       sync();
     });
   }
+
 }
