@@ -36,7 +36,7 @@ You can do everything in the browser on github.com:
 3. Make your change.
 4. Click **Commit changes…**, write a short note about what you changed (for example "Update Amex role"), and click **Commit changes** again.
 
-If GitHub Pages is switched on (see [section 5](#5-putting-the-site-online)), the live site updates by itself about a minute later.
+Once the site is on Vercel (see [section 5](#5-putting-the-site-online)), every change you commit goes live by itself within a minute or so.
 
 To **upload an image** (a logo or a case-study stamp): open the folder it belongs in (for example `assets/thumbs`), click **Add file → Upload files**, drag the image in, and click **Commit changes**.
 
@@ -254,16 +254,35 @@ Every new card is shuffled into the deck by itself. Open `deck.html` to see all 
 
 ## 5. Putting the site online
 
-GitHub can host this site for free:
+The site is hosted on [Vercel](https://vercel.com), which is free for personal sites. Vercel watches this GitHub repository: every time a change is committed, it publishes the new version automatically.
 
-1. In this repository, open **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Pick the branch **main** and the folder **/ (root)**, then click **Save**.
+### Before you start
 
-After a minute or two the site is live at:
-`https://cmdc-larry-cmdv.github.io/indira-website/`
+Vercel can only see repositories that belong to the GitHub account you sign in with. If this repository isn't under your own GitHub account yet, ask whoever set it up to either **transfer it to you** (Settings → General → Danger Zone → Transfer ownership) or **add you as a collaborator** (Settings → Collaborators).
 
-From then on, every change you commit goes live by itself about a minute later. To use your own domain (for example `indirareyes.com`), add it in the same Pages settings and follow GitHub's instructions for your domain provider.
+### First-time setup (about 5 minutes)
+
+1. Go to [vercel.com/signup](https://vercel.com/signup) and choose **Continue with GitHub**. Pick the free **Hobby** plan.
+2. Go to [vercel.com/new](https://vercel.com/new). Under **Import Git Repository**, find `indira-website` and click **Import**.
+   - Don't see it? Click **Adjust GitHub App Permissions** (or **Configure GitHub App**), allow access to `indira-website`, then come back.
+3. On the **Configure Project** screen:
+   - **Framework Preset:** choose **Other**.
+   - **Root Directory:** leave as it is (`./`).
+   - **Build and Output Settings:** leave everything empty. This site has no build step.
+4. Click **Deploy**. After a few seconds you'll see a preview of the site and a web address like `indira-website.vercel.app`.
+
+That's it. From now on, every change you commit to the `main` branch goes live by itself within a minute or so. You can watch each update on the project's **Deployments** page in Vercel.
+
+### Using your own domain (optional)
+
+1. In Vercel, open the project and go to **Settings → Domains**.
+2. Type your domain (for example `indirareyes.com`) and click **Add**.
+3. Vercel shows one or two DNS records. Copy them into your domain provider's DNS settings (GoDaddy, Namecheap, Squarespace Domains and so on).
+4. Once the provider has updated (usually minutes, sometimes a few hours), Vercel shows a green tick and adds HTTPS automatically.
+
+### If a deployment fails or the site shows "404"
+
+Open the project in Vercel → **Settings → Build and Deployment** and check that **Framework Preset** is **Other**, the **Build Command** is empty and the **Output Directory** is empty. Then go to **Deployments**, open the ⋯ menu on the latest one and choose **Redeploy**.
 
 ---
 
