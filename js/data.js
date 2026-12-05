@@ -137,8 +137,9 @@ const EDUCATION = [
   },
   {
     title: "BSc Organisational Psychology",
-    detail: "2015",
-    letters: "B",
+    detail: "Universidad de la Tercera Edad · 2015",
+    logo: "assets/logos/LOGO-UTE.png",
+    fill: true,
   },
   {
     title: "Certified Scrum Product Owner",
@@ -158,12 +159,12 @@ const EDUCATION = [
   {
     title: "AI Governance Professional",
     detail: "In progress",
-    letters: "AI",
+    letters: "AIGP",
   },
 ];
 
 /* The "Know-how" line under the Toolkit chips. */
-const KNOW_HOW = ["AWS", "APIs", "Tokenisation", "Responsible AI", "GDPR", "FCA / Consumer Duty"];
+const KNOW_HOW = ["AWS", "APIs", "Tokenization", "Responsible AI", "GDPR", "FCA / Consumer Duty"];
 
 /* Selected work: one stamp card per project, newest first.
    stamp = the image in assets/thumbs: just the name for .webp files ("amex"),
@@ -175,18 +176,18 @@ const WORK = [
     company: "American Express",
     years: "2026 · in flight",
     title: "Token Services integration",
-    summary: "Mapping six capabilities, and the teams they depend on, all the way to 2027.",
+    summary: "Mapping capabilities, and the teams they depend on, all the way to 2027.",
     situation:
-      "Amex is modernising its payment-authorisation systems. Token Services had two engineering squads delivering six capabilities, with testing and release depending on teams across the wider payments network. The security-code build was done, but end-to-end testing with Virtual Payments hinged on a network encryption change nobody clearly owned.",
+      "Amex is modernizing its payment-authorization systems. Token Services had two engineering squads delivering six capabilities, with testing and release depending on teams across the wider payments network. The security-code build was done, but end-to-end testing with Virtual Payments hinged on a network encryption change nobody clearly owned.",
     actions: [
-      "Built a roadmap linking the six capabilities to engineering features, cross-platform dependencies and release milestones through 2027",
-      "Brought Token Services, Network, Authorization and Virtual Payments together to agree owners, sequence and testing needs",
-      "Flagged the dependency to leadership as a watch item, and called for an impact assessment when new encryption scope appeared",
+      "Built a roadmap linking capabilities to engineering features, cross-platform dependencies and release milestones through 2027",
+      "Brought Token Services, Global Payment Network, Authorization and Virtual Payments together to agree owners, sequence and testing needs",
+      "Flagged dependency to leadership as a watch item, and called for impact assessment when new encryption scope appeared",
     ],
     results: [
       "Virtual Payments committed to a testing window, with named owners for the remaining actions",
-      "Build ready for end-to-end testing and the release on track against its target",
-      "The six-capability plan became how Product and Engineering review milestones and dependencies",
+      "Build ready for end-to-end testing and the release on track to its target",
+      "The capability plan became how Product and Engineering review milestones and dependencies",
     ],
   },
   {
@@ -429,7 +430,7 @@ const EXPERIENCE = [
 /* How I work tickets, each with a recommendation quote behind the comment icon. */
 const HOW_I_WORK = [
   {
-    id: "IRO-1",
+    id: "I1",
     title: "Commitments are not assumptions",
     text: "A clear line between what’s confirmed and what’s still a plan, so leaders decide with the real picture.",
     labels: ["Delivery"],
@@ -440,7 +441,7 @@ const HOW_I_WORK = [
     role: "Digital Product Manager, American Express",
   },
   {
-    id: "IRO-2",
+    id: "I2",
     title: "Compliance goes upstream",
     text: "Privacy, accessibility, Consumer Duty and audit at the start of the work, not as late surprises.",
     labels: ["Governance"],
@@ -451,7 +452,7 @@ const HOW_I_WORK = [
     role: "CX Lead Executive Director, JPMorganChase",
   },
   {
-    id: "IRO-3",
+    id: "I3",
     title: "Make the trade-off visible",
     text: "Scope, capacity, architecture and money on one page, so hard calls get made early and once.",
     labels: ["Planning"],
