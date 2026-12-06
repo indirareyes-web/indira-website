@@ -350,13 +350,13 @@ const EXPERIENCE = [
   {
     company: "American Express",
     role: "Manager, Technical Project Manager",
-    dates: "May 2026 – now",
+    dates: "May 2026 – Dec 2026",
     shipped: [
-      "A roadmap linking six capabilities to features, dependencies and releases through 2027",
+      "A roadmap linking six enterprise-impacting capabilities to features, dependencies and releases through 2027",
       "VP-level readiness reporting that separates confirmed commitments from assumptions",
     ],
     improved: [
-      "Encryption dependencies resolved across the Network, Authorisations and Virtual Payments teams",
+      "Encryption dependencies resolved across the Global Network, Authorizations and Virtual Payments teams",
       "Financial controls linking spend, funded capacity and headcount",
     ],
   },
