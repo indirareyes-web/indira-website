@@ -87,6 +87,35 @@ const TOOLS = [
     square: false,
   },
   {
+    name: "ChatGPT",
+    logo: "assets/logos/chatgpt-logo.svg",
+    square: false,
+  },
+  {
+    name: "Copilot",
+    logo: "assets/logos/copilot-logo.svg",
+    square: false,
+  },
+  {
+    name: "Excel",
+    logo: "assets/logos/excel.webp",
+    square: false,
+  },
+  {
+    name: "MSProject",
+    logo: "assets/logos/msproject-logo.svg",
+    square: false,
+  },
+  {
+    name: "Rovo",
+    logo: "assets/logos/atlassian-rovo.webp",
+    square: false,
+  },
+   {
+    name: "Claude",
+    logo: "assets/logos/claude.webp",
+  },
+  {
     name: "Miro",
     logo: "assets/logos/miro.svg",
     square: false,
@@ -121,7 +150,7 @@ const IMPACT = [
   {
     number: "150",
     word: "accounts kept",
-    text: "From institutions like universities, through a delayed launch.",
+    text: "From medical education institutions, through a delayed launch.",
     company: "Elsevier",
   },
 ];
@@ -159,12 +188,13 @@ const EDUCATION = [
   {
     title: "AI Governance Professional",
     detail: "In progress",
-    letters: "AIGP",
+    logo: "assets/logos/iapp-logo.svg",
+    fill: true,
   },
 ];
 
 /* The "Know-how" line under the Toolkit chips. */
-const KNOW_HOW = ["AWS", "APIs", "Tokenization", "Responsible AI", "GDPR", "FCA / Consumer Duty"];
+const KNOW_HOW = ["AWS", "APIs", "Tokenization", "Responsible AI", "Governance", "GDPR", "FCA / Consumer Duty"];
 
 /* Selected work: one stamp card per project, newest first.
    stamp = the image in assets/thumbs: just the name for .webp files ("amex"),
