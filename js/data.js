@@ -221,7 +221,7 @@ const WORK = [
     ],
   },
     {
-    stamp: "use-of-ai-programme-mngmnt-stamp.png",
+    stamp: "amex-use-of-ai",
     company: "American Express",
     years: "2026",
     title: "AI for Programme Management",
