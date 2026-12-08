@@ -174,11 +174,11 @@ const WORK = [
   {
     stamp: "amex",
     company: "American Express",
-    years: "2026 · in flight",
-    title: "Token Services integration",
+    years: "2026",
+    title: "Token Services Integration",
     summary: "Mapping capabilities, and the teams they depend on, all the way to 2027.",
     situation:
-      "Amex is modernizing its payment-authorization systems. Token Services had two engineering squads delivering six capabilities, with testing and release depending on teams across the wider payments network. The security-code build was done, but end-to-end testing with Virtual Payments hinged on a network encryption change nobody clearly owned.",
+      "Amex is modernizing its payment-authorization systems. Token Services had multiple engineering squads delivering eight capabilities, with testing and release depending on teams across the wider payments network. The security-code build was done, but end-to-end testing with Virtual Payments hinged on a network encryption change nobody clearly owned.",
     actions: [
       "Built a roadmap linking capabilities to engineering features, cross-platform dependencies and release milestones through 2027",
       "Brought Token Services, Global Payment Network, Authorization and Virtual Payments together to agree owners, sequence and testing needs",
@@ -190,7 +190,26 @@ const WORK = [
       "The capability plan became how Product and Engineering review milestones and dependencies",
     ],
   },
-  {
+    {
+    stamp: "use-of-ai-programme-mngmnt-stamp.png",
+    company: "American Express",
+    years: "2026",
+    title: "AI for Programme Management",
+    summary: "Using AI to forecast costs, assess team capacity and manage change",
+    situation:
+      "As part of the Enterprise Payments Modernisation programme, leadership needed a clear understanding of proposed engineering solution changes, a reliable full-year cost forecast, and a better view of capacity spread across Tokenization teams.",
+    actions: [
+      "Used Microsoft Copilot to build a forecast linking funded headcount, actual spend and projected costs, then reconciled the model against source data in Power BI",
+      "Used ChatGPT Enterprise to summarize three significant change requests, including proposed architectural solutions. Checked each summary against the programme scope, product value and delivery context for SVP-level approval",
+      "Used Atlassian Rovo and JQL to assess team capacity and feature readiness in Jira, identifying gaps in the planning and velocity data to act on",
+    ],
+    results: [
+      "Uncovered and resolved a material gap in the full-year forecast, where past reports from January–September spend stood at under 50% of the approved allocation, and the forecast covered only two of the four teams delivering against it. I rebuilt the forecast using updated actuals, recalculated the variance against approved funding and used the revised forecast to prioritize the remaining work.",
+      "SVP forum approved all change requests as presented, with a clear understanding of the business value, trade-offs, and delivery impact of each.",
+      "Identified gaps in Jira’s planning and velocity data. Ahead of the next PI planning cycle, recommended independent checks and clearer standards for how Product teams recorded and updated work in Jira.",       
+    ],
+  },
+   {
     stamp: "elsevier-ai",
     company: "Elsevier (RELX)",
     years: "2025–2026",
@@ -230,7 +249,7 @@ const WORK = [
   },
   {
     stamp: "chase-governance",
-    company: "J.P. Morgan Chase",
+    company: "J.P. MorganChase",
     years: "2024",
     title: "Governance that sped delivery up",
     summary: "Turning reviews from a bottleneck into something 13+ squads could plan around.",
