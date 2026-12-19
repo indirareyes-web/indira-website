@@ -459,7 +459,7 @@ const EXPERIENCE = [
     shipped: [
       "API-integrated, cloud-native platforms for global retail clients across the £20M+ portfolio.",
       "Technical capability matrix supporting M&S' transition toward deeper server-level engineering and its long-term platform goals."
-    ]
+    ],
     improved: [
       "Delivery decisions and stakeholder confidence, through sequencing and reporting that held up as client scope changed.",
     ],
