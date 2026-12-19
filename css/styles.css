@@ -869,28 +869,60 @@ dialog.in::backdrop {
 }
 .ch {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 10px 10px;
+  gap: 12px;
   font-size: 14px;
   line-height: 1.5;
-  max-width: 470px;
 }
 .ch b {
-  font-weight: 500;
-  font-size: 11px;
-  line-height: 1;
-  padding: 4px 7px;
+  display: inline-block;
+  padding: 3px 7px;
   border-radius: 5px;
-  height: max-content;
-  margin-top: 3px;
-  white-space: nowrap;
   color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
 }
-.ch b.s {
-  background: rgba(245, 194, 64, 0.32);
+.ch b.s { background: rgba(245, 194, 64, 0.32); }
+.ch b.i { background: rgba(90, 166, 74, 0.2); }
+.ch ul {
+  margin: 5px 0 0;
+  padding-left: 20px;
 }
-.ch b.i {
-  background: rgba(90, 166, 74, 0.2);
+.ch li + li { margin-top: 4px; }
+.xp-approach {
+  margin-top: 13px;
+  padding: 7px 13px;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font: 600 13px Geist, sans-serif;
+  cursor: pointer;
+}
+.xp-approach:hover { border-color: var(--accent); }
+.xp-drawer-header {
+  position: relative;
+  padding: 24px 64px 18px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
+}
+.xp-drawer-header h3,
+.xp-drawer-header p { margin: 0; }
+#experience-company { color: var(--accent); font-weight: 600; }
+#experience-role { color: var(--ink2); font-size: 13px; }
+.xp-drawer-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 24px 40px;
+}
+.xp-drawer-scroll p { margin: 0; color: var(--ink2); }
+.xp-drawer-scroll p + p { margin-top: 12px; }
+.xp-drawer-scroll .xp-drawer-blurb {
+  margin-bottom: 20px;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 650;
 }
 .lin {
   display: grid;

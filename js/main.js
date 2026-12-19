@@ -185,31 +185,89 @@
 
   {
     const xpEl = document.getElementById("xp");
+    const drawer = document.getElementById("experience-drawer");
+    const closeButton = document.getElementById("experience-close");
+    const scroller = document.getElementById("experience-drawer-scroll");
+    let opener;
+
     const logoFor = (name) => {
-      const t = COMPANIES.find((c) => c.name === name);
-      if (!t) return "";
-      return `<span class="xlogo${t.outline ? " lt" : ""}" aria-hidden="true"><img src="${t.logo}" alt=""></span>`;
+      const company = COMPANIES.find((c) => c.name === name);
+      if (!company) return "";
+      return `<span class="xlogo${company.outline ? " lt" : ""}" aria-hidden="true"><img src="${company.logo}" alt=""></span>`;
     };
-    xpEl.innerHTML =
-      EXPERIENCE.map(
-        (x, i) =>
-          `<article class="rel${i > 2 ? " older" : ""}"><div><h3>${logoFor(x.company)}${x.company}</h3><p class="role">${x.role} · ${x.dates}</p><div class="ch"><b class="s">Shipped</b><span>${x.shipped[0]}</span><b class="i">Improved</b><span>${x.improved[0]}</span></div></div></article>`,
-      ).join("") +
-      (EXPERIENCE.length > 3
-        ? `<button class="morerel" type="button" aria-expanded="false">Show ${EXPERIENCE.length - 3} more</button>`
-        : "");
-    const mb = xpEl.querySelector(".morerel");
-    if (mb) {
-      xpEl.after(mb);
-      mb.addEventListener("click", () => {
-        const o = xpEl.classList.toggle("all");
-        mb.setAttribute("aria-expanded", o);
-        mb.textContent = o ? "Show fewer" : `Show ${EXPERIENCE.length - 3} more`;
+    const outcome = (title, style, points) => {
+      if (!points?.length) return "";
+      const items = points.slice(0, 2)
+        .map((point) => `<li>${esc(point.replaceAll("&amp;", "&"))}</li>`)
+        .join("");
+      return `<div><b class="${style}">${title}</b><ul>${items}</ul></div>`;
+    };
+
+    xpEl.innerHTML = EXPERIENCE.map((item, i) => `
+      <article class="rel${i > 2 ? " older" : ""}">
+        <h3>${logoFor(item.logoCompany ?? item.company)}${esc(item.company)}</h3>
+        <p class="role">${esc(item.role)} · ${esc(item.dates)}</p>
+        <div class="ch">
+          ${outcome("Shipped", "s", item.shipped)}
+          ${outcome("Improved", "i", item.improved)}
+        </div>
+        ${item.approach?.length ? `
+          <button class="xp-approach" type="button" data-role="${i}" aria-haspopup="dialog"
+            aria-labelledby="xp-action-${i} xp-company-${i}">
+            <span id="xp-action-${i}">How I did it</span>
+            <span id="xp-company-${i}" hidden>${esc(item.company)}</span>
+          </button>` : ""}
+      </article>`).join("");
+
+    const olderCount = EXPERIENCE.length - 3;
+    if (olderCount > 0) {
+      const more = document.createElement("button");
+      more.className = "morerel";
+      more.type = "button";
+      more.setAttribute("aria-expanded", "false");
+      more.setAttribute("aria-controls", "xp");
+      more.textContent = `Show ${olderCount} more`;
+      xpEl.after(more);
+      more.addEventListener("click", () => {
+        const expanded = xpEl.classList.toggle("all");
+        more.setAttribute("aria-expanded", String(expanded));
+        more.textContent = expanded ? "Show fewer" : `Show ${olderCount} more`;
       });
     }
+
+    xpEl.addEventListener("click", (event) => {
+      const button = event.target.closest(".xp-approach");
+      if (!button) return;
+      const item = EXPERIENCE[Number(button.dataset.role)];
+      opener = button;
+      document.getElementById("experience-company").textContent = item.company;
+      document.getElementById("experience-role").textContent = `${item.role} · ${item.dates}`;
+      scroller.innerHTML = `<p class="xp-drawer-blurb">${esc(item.blurb)}</p>` +
+        item.approach.map((text) => `<p>${esc(text)}</p>`).join("");
+
+      const root = document.documentElement;
+      root.style.setProperty("--sb", `${innerWidth - root.clientWidth}px`);
+      root.classList.add("locked");
+      drawer.showModal();
+      scroller.scrollTop = 0;
+      void drawer.offsetWidth;
+      drawer.classList.add("in");
+    });
+
+    closeButton.addEventListener("click", () => drawer.close());
+    drawer.addEventListener("click", (event) => {
+      if (event.target === drawer && event.clientX < drawer.getBoundingClientRect().left) {
+        drawer.close();
+      }
+    });
+    drawer.addEventListener("close", () => {
+      drawer.classList.remove("in");
+      document.documentElement.classList.remove("locked");
+      opener?.focus({ preventScroll: true });
+    });
   }
 
-  let sdz = false;
+   let sdz = false;
   const clkB = document.getElementById("clk"),
     roll = document.getElementById("roll"),
     tL = document.getElementById("tL"),
