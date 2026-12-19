@@ -394,92 +394,144 @@ const WORK = [
 ];
 
 /* Experience, newest first. The first three roles show; the rest sit behind "Show more".
-   Only the first "shipped" and first "improved" line of each role is shown. */
 const EXPERIENCE = [
   {
     company: "American Express",
     role: "Manager, Technical Project Manager",
     dates: "May 2026 – Dec 2026",
+    blurb: "4 squads · ~6 enterprise teams · 8 capabilities · global payment-authorization modernization",
     shipped: [
-      "A roadmap linking six enterprise-impacting capabilities to features, dependencies and releases through 2027",
-      "VP-level readiness reporting that separates confirmed commitments from assumptions",
+      "AES encryption change for virtual payment card security codes, plus the matching legacy authorization update",
+      "A roadmap linking enterprise-impacting capabilities to features, dependencies and releases through 2027",
     ],
     improved: [
-      "Encryption dependencies resolved across the Global Network, Authorizations and Virtual Payments teams",
-      "Financial controls linking spend, funded capacity and headcount",
+      "Tokenization Portfolio forecast: found missing projected costs, corrected the full-year outlook, and documented the variance against approved funding in the monthly close, with reconciliation controls and an audit trail.",
+      "Feature readiness: recurring Product and Engineering reviews made risks, owners, and planning assumptions visible across planning cycles."
     ],
+    approach: [
+      "I kept one roadmap that linked each capability to engineering milestones, cross-team dependencies, testing, and release sequencing. It separated what Tokenization could commit to from dates that depended on other teams.",
+      "When a late encryption requirement appeared, I brought Cybersecurity, Central Authorization, Network, and Virtual Payments product and engineering teams together on ownership, scope, and testing sequence. I used the program's parallel-run commitment to secure engineering ownership and a delivery date. With January as the readiness target, ahead of the planned February start for parallel-run preparation. Virtual Payments accepted the possible transaction latency, and its decryption updates were implemented and undergoing testing.",
+      "I also owned the change approval for transaction-counter reset functionality through senior governance. The implementation stayed within existing delivery plans."
+    ]
   },
   {
     company: "Elsevier",
     role: "Program & Project Manager",
     dates: "Aug 2025 – Apr 2026",
+    blurb: "Two initiatives: a $1M+ AI-enabled platform rollout (150 institutional accounts) and a $4.2M AI-build program",
     shipped: [
-      "A delayed $1M+ rollout across North America and Europe, with the 150 affected accounts kept",
+      "Completed the regional rollout of a $1M+ AI-enabled subscription platform after three PM transitions",
+      "Transitioned residual platform issues into business-as-usual with defined ownership."
     ],
     improved: [
-      "Responsible-AI checks built into existing reviews on a $4.2M AI programme",
+      "Resolved platform instability (tenant conflicts, content access issues, and login failures), avoided revenue exposure, and retained all 150 affected accounts.",
       "Business cases sharpened on benefits, risk and exposure for executive decisions",
     ],
+    approach: [
+      "On the rollout, I convened GTM, Product, and Engineering leadership to find the root cause: feature design conflicted with shared platform constraints across regions. I secured a three-week controlled stabilization extension covering architectural remediation, controlled change requests and budget realignment, staging tests on production-level data, and edge-case validation with selected institutional accounts. I added billing-risk controls to prevent revenue leakage and set a weekly executive cadence alongside technical stand-ups.",
+      "On the AI build, I added Responsible AI checkpoints to the forums that already existed. I aligned Product, Data Science, and Engineering on model, platform, and cost, sequenced shared-service dependencies, and kept executive visibility on budget, scope, and risk."
+    ]
   },
   {
     company: "J.P. Morgan Chase",
     role: "Program Manager",
     dates: "Sep 2023 – May 2025",
+    blurb: "6 digital banking products · 13+ squads · FCA-regulated",
     shipped: [
-      "A Customer Experience delivery model: intake, SLAs and quarterly planning across 13+ squads",
-      "The credit-card MVP, within three months of a year-long stall",
+      "Customer Experience (CX) Product Delivery operating model, adopted as the baseline input during audit cycles.",
+      "Credit Card MVP, within three months after roughly a year-long stall",
     ],
     improved: [
-      "Delivery about 25% faster from request to release",
-      "Compliance reviews moved upstream, and biweekly releases restored",
+      "Delivery cycle time down ~25% across CX-supported initiatives, with a biweekly release cadence restored for lending products.",
+      "Compliance reviews moved upstream, eliminating informal governance bypass attempts, and reducing late-stage rework.",
     ],
+    approach: [
+      "Governance was seen as the blocker, so I spent four months mapping the CX ecosystem: roles, handoffs, review layers, and real workflows. Unveiling that designers and writers held more cross-product context than product managers, and resourcing was reactive.",
+      "I designed a delivery flow with standardized intake briefs, SLAs across CX disciplines (including legal and compliance content reviews), a CX–Product–PME RACI, GTM prioritization checkpoints, a shared Jira hierarchy, and centralized routing for expedited reviews. I piloted it in the Lending group of products as dedicated CX delivery lead.",
+      "Consumer Duty, accessibility, conduct, and audit requirements moved upstream. Review expectations were set at the start, so governance stayed rigorous and became predictable."
+    ]
   },
   {
     company: "Publicis Sapient",
     role: "Agile Program Manager",
     dates: "May 2022 – May 2023",
-    shipped: ["A technical capability matrix for M&amp;S’s long-term engineering platform"],
+    blurb: "£20M+ digital transformation portfolio · global retail clients including Nestlé and M&S",
+    shipped: [
+      "API-integrated, cloud-native platforms for global retail clients across the £20M+ portfolio.",
+      "Technical capability matrix supporting M&S' transition toward deeper server-level engineering and its long-term platform goals."
+    ]
     improved: [
-      "Delivery and commercial governance across a £20M+ portfolio for Nestlé, M&amp;S and others",
+      "Delivery decisions and stakeholder confidence, through sequencing and reporting that held up as client scope changed.",
     ],
+    approach: [
+      "I ran program governance, commercial alignment, and dependency management across distributed engineering, product, client, and vendor teams.",
+      "As scope shifted, I re-sequenced work and kept reporting current, so clients could see trade-offs and decide on them.",
+      "The capability matrix mapped M&S' engineering skills against the structure its platform goals required."
+    ]
   },
   {
     company: "Cyber-Duck",
     role: "Project Manager",
     dates: "Dec 2017 – May 2022",
+    blurb: "7+ concurrent workstreams · Royal College of Anaesthetists Learning platform · 5,000+ users · GDPR and clinical data constraints",
     shipped: [
-      "The Royal College of Anaesthetists on AWS, doubled to 5,000+ users with sub-second loads",
-      "Mitsubishi Electric’s platform, from requirements to production",
+      "AWS migration of a data-heavy learning platform, including SIT and UAT environments and planned, communicated downtime.",
+      "Multi-tenant expansion to serve the Faculty of Intensive Care Medicine, delivered against a fixed academic deadline (November takeover, August go-live), which doubled the user base."
     ],
     improved: [
-      "Platform incidents down 95%",
-      "GDPR, accessibility and data governance built into engineering workflows",
+      "Platform incidents down 95% and sub-second page loads for high-data users, supporting contract renewals and a lean retainer model.",
+      "Platform scaled to 5,000+ users with no regulatory breaches and audit integrity preserved.",
+    ],
+    approach: [
+      "I led a core team of six, including cloud engineering. We scaled load in increments, starting around 500 users, with monitoring checkpoints at each stage. We tuned caching and AWS capacity and added alerting for traffic, CDN behavior, and storage thresholds.",
+      "I treated governance as part of the architecture: admin-only audit logging, GDPR-aligned retention and data classification, de-identified workflows for blind peer review, and role-based data masking across tenants.",
+      "For the expansion, I translated platform constraints for a product lead new to agile delivery and aligned the fixed academic deadline with the technical plan."
     ],
   },
   {
     company: "JMMB",
     role: "Organisational Development Specialist",
     dates: "Apr 2014 – Sep 2016",
+    blurb: "Post-acquisition bank integration · 200+ employees · two locations consolidated into one · Dominican Republic",
     shipped: [
-      "A bank merger in the Dominican Republic: 200+ people and two buildings brought together in six months",
+      "Integrated the acquired bank into JMMB’s Dominican operations in six months, consolidating two locations into one operating structure.",
+      "HRIS implementation as HR business partner, from requirements and data migration through role-based access, testing, and post-implementation stabilization."
     ],
-    improved: ["Customer satisfaction up about 30% after the merger"],
+    improved: [
+      "Customer satisfaction up ~30% after the integration, with no destabilizing attrition beyond planned redundancies.",
+      "Regulatory separation between banking and investment advisory enforced through customer routing logic and role boundaries, with service standards and SOPs standardized across the merged entity."
+    ],
+    approach: [
+      "I led the integration through influence across business units, reporting to country leadership. Work ran in phases alongside group-level policy and service-standard programs.",
+      "I standardized HR policies, onboarding, and performance frameworks, redesigned sales and customer onboarding, and rewrote job descriptions fitting to compliance rules.",
+      "For required workforce reductions, I co-designed structured transition processes with communication panels, job-search support, and executive participation in separation conversations."
+    ],
   },
   {
     company: "Verizon",
     role: "Project Manager",
     dates: "Jun 2012 – Apr 2014",
+    blurb: "Revenue-critical sales and compensation platform · thousands of sales representatives · engineering across ~5 time zones",
     shipped: [
-      "An upgrade to a sales platform behind commissions and payroll, then a UK/EU expansion",
+      "An upgrade to a sales management platform behind commissions and payroll",
+      "Extension of the platform to UK and EU markets, accommodating regional tax, commission, and feature variations within the existing architecture."
     ],
-    improved: ["Predictable monthly releases restored across five time zones"],
+    improved: [
+      "Predictable monthly releases restored across five time zones",
+      "Defect leakage reduced through tighter QA and UAT coordination."
+    ],
+    approach: [
+      "The platform fed commission and payroll, so errors had financial consequences. I translated shifting business requirements into milestone plans, sized the scope impact of changes, and managed RAID and dependency sequencing.",
+      "After early failed release forums, we aligned releases to Change Advisory Board governance and structured ceremonies for defect triage across time zones.",
+      "For UK and EU requirements, I managed intake and prioritization so regional variations never touched the core compensation engine."
+    ],
   },
 ];
 
 /* How I work tickets, each with a recommendation quote behind the comment icon. */
 const HOW_I_WORK = [
   {
-    id: "I1",
+    id: "IRO",
     title: "Commitments are not assumptions",
     text: "A clear line between what’s confirmed and what’s still a plan, so leaders decide with the real picture.",
     labels: ["Delivery"],
@@ -490,7 +542,7 @@ const HOW_I_WORK = [
     role: "Digital Product Manager, American Express",
   },
   {
-    id: "I2",
+    id: "IRO",
     title: "Compliance goes upstream",
     text: "Privacy, accessibility, Consumer Duty and audit at the start of the work, not as late surprises.",
     labels: ["Governance"],
@@ -501,7 +553,7 @@ const HOW_I_WORK = [
     role: "CX Lead Executive Director, JPMorganChase",
   },
   {
-    id: "I3",
+    id: "IRO",
     title: "Make the trade-off visible",
     text: "Scope, capacity, architecture and money on one page, so hard calls get made early and once.",
     labels: ["Planning"],
@@ -520,7 +572,7 @@ const TAROT_DECK = [
     name: "The Kickoff",
     icon: "flag",
     reading:
-      "Everything is possible and nothing is decided yet. Enjoy it, then write down the goal.",
+      "Everything is possible and nothing is decided yet. Enjoy it, now write down the goal.",
   },
   {
     number: "I",
