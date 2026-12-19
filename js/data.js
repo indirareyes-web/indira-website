@@ -393,7 +393,7 @@ const WORK = [
   },
 ];
 
-/* Experience, newest first. The first three roles show; the rest sit behind "Show more".
+/* Experience, newest first. The first three roles show; the rest sit behind "Show more".*/
 const EXPERIENCE = [
   {
     company: "American Express",
